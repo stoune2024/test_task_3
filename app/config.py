@@ -9,15 +9,22 @@ class Settings(BaseSettings):
     postgres_user: str                  # Имя пользователя Postgres
     postgres_password: str              # Пароль пользователя Postgres
     postgres_host: str                  # Адрес хоста Postgres
-    docker_postgres_host: str           # Адрес хоста Postgres внутри Docker
     postgres_port: int                  # Порт Postgres
     postgres_db_name: str               # Имя базы данных Postgres
     test_postgres_db_name: str          # Имя тестовой базы данных Postgres
+    wallet_address: str                 # Адрес кошелька Tron
+    wallet_private_key: str             # Приватный ключ кошелька Tron
 
 
     def get_db_url(self):
         return (f"postgresql+psycopg2://{self.postgres_user}:{self.postgres_password}@"
                 f"{self.postgres_host}:{self.postgres_port}/{self.postgres_db_name}")
+
+    def get_test_db_url(self):
+        return (f"postgresql+psycopg2://{self.postgres_user}:{self.postgres_password}@"
+                f"{self.postgres_host}:{self.postgres_port}/{self.test_postgres_db_name}")
+
+
 
     # Указание файла с переменными окружения
     model_config = SettingsConfigDict(env_file=f"{os.path.dirname(os.path.abspath(__file__))}/../.env")
